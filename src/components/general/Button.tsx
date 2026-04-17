@@ -4,7 +4,8 @@ import React from "react";
 import { Pressable, StyleSheet, Text, ViewStyle } from "react-native";
 
 type ButtonProps = {
-  children: React.ReactNode;
+  children?: React.ReactNode;
+  text?: string;
   customStyles?: ViewStyle | ViewStyle[];
   action?: Href | (() => void);
   disabled?: boolean;
@@ -55,6 +56,7 @@ const SIZE = {
 
 const ThemedButton = ({
   children,
+  text,
   variant = { size: "medium", type: "primary" },
   customStyles,
   action,
@@ -88,7 +90,7 @@ const ThemedButton = ({
         customStyles,
       ]}
     >
-      {typeof children === "string" ? (
+      {text ? (
         <Text
           style={[
             sizeConfig.text,
@@ -97,7 +99,7 @@ const ThemedButton = ({
             },
           ]}
         >
-          {children}
+          {text}
         </Text>
       ) : (
         children

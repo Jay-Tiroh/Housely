@@ -2,6 +2,7 @@ import ThemedButton from "@components/general/Button";
 import SafeAvoidingView from "@components/general/SafeAvoidingView";
 import { Colors, TextStyles } from "@constants/Tokens";
 import { Image } from "expo-image";
+import { useRouter } from "expo-router";
 import React, { useRef, useState } from "react";
 import {
   Dimensions,
@@ -39,6 +40,7 @@ const pages = [
 ];
 
 const Index = () => {
+  const navigation = useRouter();
   const scrollRef = useRef<ScrollView>(null);
   const [activeIndex, setActiveIndex] = useState(0);
 
@@ -60,6 +62,8 @@ const Index = () => {
         x: (activeIndex + 1) * contentWidth,
         animated: true,
       });
+    } else {
+      navigation.push(`/(auth)?page=${encodeURIComponent("login")}`);
     }
   };
 
@@ -146,9 +150,8 @@ const Index = () => {
           <ThemedButton
             variant={{ size: "large", type: "primary" }}
             action={handleNext}
-          >
-            {activeIndex === pages.length - 1 ? "Get Started" : "Next"}
-          </ThemedButton>
+            text={activeIndex === pages.length - 1 ? "Get Started" : "Next"}
+          />
         </View>
       </View>
     </SafeAvoidingView>

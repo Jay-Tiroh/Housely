@@ -1,3 +1,5 @@
+import { UserProvider } from "@/context/UserContext";
+import { client } from "@/lib/appwrite";
 import {
   Inter_400Regular,
   Inter_500Medium,
@@ -25,10 +27,18 @@ export default function RootLayout() {
     }
   }, [loaded, error]);
 
+  useEffect(() => {
+    void client.ping();
+  }, []);
+
   if (!loaded && !error) return null;
   return (
-    <Stack>
-      <Stack.Screen name="index" options={{ headerShown: false }} />
-    </Stack>
+    <UserProvider>
+      <Stack>
+        <Stack.Screen name="(location)" options={{ headerShown: false }} />
+        <Stack.Screen name="(auth)" options={{ headerShown: false }} />
+        <Stack.Screen name="index" options={{ headerShown: false }} />
+      </Stack>
+    </UserProvider>
   );
 }
