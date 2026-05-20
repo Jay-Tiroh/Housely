@@ -4,10 +4,10 @@ import FontAwesome5 from "@expo/vector-icons/FontAwesome5";
 import { zodResolver } from "@hookform/resolvers/zod";
 import React from "react";
 import { useForm } from "react-hook-form";
-import { Alert, Text, TouchableOpacity, View } from "react-native";
+import { Text, TouchableOpacity, View } from "react-native";
 
 import { styles } from "@/constants/authFormStyles";
-import { useUser } from "@/hooks/useUser";
+import { useAuth } from "@/hooks/useAuth";
 import { useRouter } from "expo-router";
 import ThemedButton from "../general/Button";
 import ThemedInput from "../general/ThemedInput";
@@ -33,23 +33,21 @@ const RegisterForm = () => {
     setPasswordVisible((prev) => !prev);
   };
 
-  const { user, register } = useUser();
+  const { register, isRegistering, registerError, hasRegistered } = useAuth();
   const navigation = useRouter();
-  const onSubmit = async (data: SignUpFormData) => {
-    console.log("REGISTER DATA:", data);
-    try {
-      await register(data.email, data.password, data.username);
-      navigation.push("/(location)");
-      Alert.alert("Registration Successful", "Your account has been created.");
-    } catch (error) {
-      console.error("Registration error:", error);
-      Alert.alert(
-        "Registration Failed",
-        error instanceof Error ? error.message : "An unknown error occurred",
-      );
-    }
+  const onSubmit = (data: SignUpFormData) => {
+    register(
+      {
+        email: data.email,
+        password: data.password,
+        username: data.username,
+      },
+      {
+        onSuccess: () => navigation.push("/(location)"),
+        onError: (error) => console.log("Register failed:", error),
+      },
+    );
   };
-
   return (
     <View>
       <View style={styles.formWrapper}>
@@ -202,9 +200,13 @@ const RegisterForm = () => {
 
       <ThemedButton
         variant={{ size: "large", type: "primary" }}
-        text="Sign up"
+        text={isRegistering ? "Signing up..." : "Sign up"}
         action={handleSubmit(onSubmit)}
+        disabled={isRegistering}
       />
+      {registerError && (
+        <Text style={styles.errorText}>{registerError.message}</Text>
+      )}
     </View>
   );
 };

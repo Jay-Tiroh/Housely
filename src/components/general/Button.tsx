@@ -54,6 +54,17 @@ const SIZE = {
   },
 };
 
+const resolveColor = (color: string, disabled: boolean): string => {
+  if (!disabled) return color;
+
+  // replace any primary[800] with primary[300]
+  if (color === Colors.primary[800]) return Colors.primary[300];
+
+  // optional: also downgrade default primary
+  if (color === Colors.primary[600]) return Colors.primary[300];
+  return color;
+};
+
 const ThemedButton = ({
   children,
   text,
@@ -76,21 +87,24 @@ const ThemedButton = ({
   return (
     <Pressable
       onPress={handlePress}
-      style={({ pressed }) => [
-        styles.base,
-        {
-          backgroundColor: disabled
-            ? STATE.disabled
-            : pressed && variant.type === "primary"
-              ? STATE.pressed
-              : typeConfig.backgroundColor,
-          borderColor: disabled ? STATE.disabled : typeConfig.borderColor,
-        },
-        sizeConfig,
-        customStyles,
-      ]}
+      style={({ pressed }) => {
+        const bg =
+          pressed && variant.type === "primary"
+            ? STATE.pressed
+            : typeConfig.backgroundColor;
+
+        return [
+          styles.base,
+          {
+            backgroundColor: resolveColor(bg, disabled),
+            borderColor: resolveColor(typeConfig.borderColor, disabled),
+          },
+          sizeConfig,
+          customStyles,
+        ];
+      }}
     >
-      {text ? (
+      {!children ? (
         <Text
           style={[
             sizeConfig.text,

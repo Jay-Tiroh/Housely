@@ -2,12 +2,13 @@ import Illustration from "@/assets/images/location-ill.svg";
 import ThemedButton from "@/components/general/Button";
 import SafeAvoidingView from "@/components/general/SafeAvoidingView";
 import { Colors, TextStyles } from "@/constants/Tokens";
-import { useUser } from "@/hooks/useUser";
+import { useAuth } from "@/hooks/useAuth";
+
 import React from "react";
 import { StyleSheet, Text, View } from "react-native";
 
-const index = () => {
-  const { user } = useUser();
+const Location = () => {
+  const { user } = useAuth();
   return (
     <SafeAvoidingView
       safeAreaStyle={styles.container}
@@ -18,6 +19,7 @@ const index = () => {
           <ThemedButton
             variant={{ size: "medium", type: "secondary" }}
             customStyles={[styles.skipButton]}
+            action={"/home"}
           >
             <Text style={styles.skipText}>Skip</Text>
           </ThemedButton>
@@ -26,12 +28,13 @@ const index = () => {
           style={{
             flex: 1,
             justifyContent: "center",
-            // backgroundColor: Colors.gray[200],
           }}
         >
           <Illustration width="100%" height={215} style={styles.illustration} />
           <View style={styles.textGroup}>
-            <Text style={styles.heading}>Hi, Nice to meet you !</Text>
+            <Text style={styles.heading}>
+              Hi {user?.username}, Nice to meet you !
+            </Text>
             <Text style={styles.subheading}>
               Choose your location to find property around you
             </Text>
@@ -44,6 +47,7 @@ const index = () => {
           variant={{ size: "large", type: "primary" }}
           text="Use current location"
           customStyles={styles.primaryButton}
+          action={"/(location)/map"}
         />
         <ThemedButton
           variant={{ size: "large", type: "secondary" }}
@@ -56,7 +60,7 @@ const index = () => {
   );
 };
 
-export default index;
+export default Location;
 
 const styles = StyleSheet.create({
   container: {

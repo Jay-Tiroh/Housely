@@ -16,7 +16,7 @@ const loginDetails = {
   fields: ["email", "password"],
 };
 
-const index = () => {
+const Auth = () => {
   const socialIcons = [
     { name: "facebook", Icon: Facebook },
     { name: "google", Icon: Google },
@@ -88,7 +88,7 @@ const index = () => {
   );
 };
 
-export default index;
+export default Auth;
 
 const styles = StyleSheet.create({
   container: {

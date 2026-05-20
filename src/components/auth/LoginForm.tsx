@@ -2,21 +2,21 @@ import { Colors, TextStyles } from "@/constants/Tokens";
 import { SignInFormData, signInSchema } from "@/constants/schemas/authSchemas";
 import FontAwesome5 from "@expo/vector-icons/FontAwesome5";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Link } from "expo-router";
+import { Link, useRouter } from "expo-router";
 import React from "react";
 import { useForm } from "react-hook-form";
-import { Alert, Text, TouchableOpacity, View } from "react-native";
+import { Text, TouchableOpacity, View } from "react-native";
 
 import { styles } from "@/constants/authFormStyles";
-import { useUser } from "@/hooks/useUser";
-import { useRouter } from "expo-router";
+
+import { useAuth } from "@/hooks/useAuth";
 import ThemedButton from "../general/Button";
 import ThemedInput from "../general/ThemedInput";
 
 const LoginForm = () => {
   const [rememberMe, setRememberMe] = React.useState(false);
   const [passwordVisible, setPasswordVisible] = React.useState(false);
-  const [hasToggledPassword, setHasToggledPassword] = React.useState(false);
+
   const [focusedField, setFocusedField] = React.useState<string | null>(null);
 
   const {
@@ -28,22 +28,18 @@ const LoginForm = () => {
     mode: "onChange",
     defaultValues: { email: "", password: "" },
   });
-  const { login, logout } = useUser();
+
+  const { login, isLoggingIn, loginError, hasLoggedIn, logout } = useAuth();
   const navigation = useRouter();
   const onSubmit = async (data: SignInFormData) => {
-    console.log("LOGIN DATA:", data);
-    try {
-      await login(data.email, data.password);
-      navigation.push("/(location)");
-    } catch (error) {
-      console.error("Login error:", error);
-      Alert.alert(
-        "Login Failed",
-        error instanceof Error ? error.message : "An unknown error occurred",
-      );
-    }
+    login(
+      { email: data.email, password: data.password },
+      {
+        onSuccess: () => navigation.push("/(location)"),
+        onError: (error) => console.log("Login failed:", error),
+      },
+    );
   };
-
   return (
     <View>
       <View style={styles.formWrapper}>
@@ -160,14 +156,14 @@ const LoginForm = () => {
       </View>
       <ThemedButton
         variant={{ size: "large", type: "primary" }}
-        text="Sign in"
+        text={isLoggingIn ? "Signing in..." : "Sign in"}
         action={handleSubmit(onSubmit)}
-      />{" "}
-      {/* <ThemedButton
-        variant={{ size: "large", type: "primary" }}
-        text="Logout"
-        action={handleSubmit(logout)}
-      /> */}
+      />
+      {loginError && <Text style={styles.errorText}>{loginError.message}</Text>}
+
+      {/*<TouchableOpacity onPress={() => logout()}>
+        <Text>Logout (temp)</Text>
+      </TouchableOpacity>*/}
     </View>
   );
 };
