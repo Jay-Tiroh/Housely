@@ -1,12 +1,9 @@
+import FavoriteScreen from "@/screens/tabs/favorite/FavoriteScreen";
 import React from "react";
-import { StyleSheet, Text, View } from "react-native";
+import { StyleSheet } from "react-native";
 
 const Favorite = () => {
-  return (
-    <View style={styles.container}>
-      <Text>Favorite</Text>
-    </View>
-  );
+  return <FavoriteScreen />;
 };
 
 export default Favorite;

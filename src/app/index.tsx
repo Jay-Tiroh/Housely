@@ -89,15 +89,13 @@ const Index = () => {
                 maxWidth: 75,
                 height: 50,
                 borderRadius: 24,
-                borderColor: Colors.grayNeutral[200],
+                borderColor: Colors.gray[200],
                 alignSelf: "flex-end",
               },
             ]}
             action={handleSkip}
           >
-            <Text
-              style={[TextStyles.p4Regular, { color: Colors.grayNeutral[600] }]}
-            >
+            <Text style={[TextStyles.p4Regular, { color: Colors.gray[600] }]}>
               Skip
             </Text>
           </ThemedButton>
@@ -125,7 +123,7 @@ const Index = () => {
                 <Text
                   style={[
                     TextStyles.p4Regular,
-                    { textAlign: "center", color: Colors.grayNeutral[400] },
+                    { textAlign: "center", color: Colors.gray[400] },
                   ]}
                 >
                   {page.subtitle}
@@ -193,7 +191,7 @@ const styles = StyleSheet.create({
     width: 10,
     height: 10,
     borderRadius: 5,
-    backgroundColor: Colors.grayNeutral[300],
+    backgroundColor: Colors.gray[300],
   },
   activeIndicator: {
     width: 28,

@@ -20,7 +20,7 @@ const Promo = () => {
           style={[
             TextStyles.p4Regular,
             {
-              color: Colors.grayNeutral[200],
+              color: Colors.gray[200],
             },
           ]}
         >

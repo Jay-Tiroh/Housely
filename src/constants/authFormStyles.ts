@@ -11,7 +11,7 @@ export const styles = StyleSheet.create({
 
   labelText: {
     ...TextStyles.p3SemiBold,
-    color: Colors.grayNeutral[800],
+    color: Colors.gray[800],
     marginBottom: 2,
   },
 
@@ -57,6 +57,6 @@ export const styles = StyleSheet.create({
 
   regularText: {
     ...TextStyles.p3Regular,
-    color: Colors.grayNeutral[800],
+    color: Colors.gray[800],
   },
 });

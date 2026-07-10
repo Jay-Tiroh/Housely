@@ -2,7 +2,7 @@ import Chat from "@/assets/icons/chat.svg";
 import Heart from "@/assets/icons/heart.svg";
 import NotificationBell from "@/assets/icons/notification.svg";
 import { Colors, TextStyles } from "@/constants/Tokens";
-import { HeaderProps } from "@/constants/types/navigation";
+import { HeaderProps } from "@/types/navigation";
 import Entypo from "@expo/vector-icons/Entypo";
 import FontAwesome5 from "@expo/vector-icons/FontAwesome5";
 import FontAwesome6 from "@expo/vector-icons/FontAwesome6";
@@ -16,15 +16,14 @@ const ThemedHeader = ({ title, variant }: HeaderProps) => {
     <View style={[styles.container, { paddingTop: insets.top + 5 }]}>
       {variant === "home" && <Location />}
       {variant !== "home" && (
-        <FontAwesome6
-          name="arrow-left"
-          size={24}
-          color={Colors.grayNeutral[800]}
-        />
+        <FontAwesome6 name="arrow-left" size={24} color={Colors.gray[800]} />
       )}
       {variant !== "home" && (
         <Text
-          style={[TextStyles.p2SemiBold, { color: Colors.grayNeutral[800] }]}
+          style={[
+            TextStyles.p2SemiBold,
+            { color: Colors.gray[800], flex: 1, textAlign: "center" },
+          ]}
         >
           {title}
         </Text>
@@ -50,9 +49,7 @@ const Location = () => {
           gap: 4,
         }}
       >
-        <Text
-          style={[TextStyles.label4Medium, { color: Colors.grayNeutral[400] }]}
-        >
+        <Text style={[TextStyles.label4Medium, { color: Colors.gray[400] }]}>
           Location
         </Text>
         <Entypo name="chevron-down" size={16} color={Colors.primary[700]} />
@@ -63,12 +60,7 @@ const Location = () => {
           size={24}
           color={Colors.primary[700]}
         />
-        <Text
-          style={[
-            TextStyles.label2SemiBold,
-            { color: Colors.grayNeutral[800] },
-          ]}
-        >
+        <Text style={[TextStyles.label2SemiBold, { color: Colors.gray[800] }]}>
           Yogyakarta, Ind
         </Text>
       </View>
@@ -89,7 +81,7 @@ const Right1 = () => {
           height: 44,
           width: 44,
           borderRadius: 22,
-          borderColor: Colors.grayNeutral[300],
+          borderColor: Colors.gray[300],
           borderWidth: 1,
           position: "relative",
 
@@ -115,7 +107,7 @@ const Right1 = () => {
           height: 44,
           width: 44,
           borderRadius: 22,
-          borderColor: Colors.grayNeutral[300],
+          borderColor: Colors.gray[300],
           borderWidth: 1,
           justifyContent: "center",
           alignItems: "center",
@@ -138,9 +130,9 @@ const Right2 = () => {
       <MaterialCommunityIcons
         name="share-variant-outline"
         size={24}
-        color={Colors.grayNeutral[800]}
+        color={Colors.gray[800]}
       />
-      <Heart width={24} height={24} color={Colors.grayNeutral[800]} />
+      <Heart width={24} height={24} color={Colors.gray[800]} />
     </View>
   );
 };
@@ -155,5 +147,8 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     width: "100%",
     paddingHorizontal: 24,
+    marginBottom: 24,
+
+    backgroundColor: Colors.gray[25],
   },
 });

@@ -4,7 +4,7 @@ import Favorite from "@/assets/icons/heart.svg";
 import Home from "@/assets/icons/home.svg";
 import Profile from "@/assets/icons/profile.svg";
 import { Colors, TextStyles } from "@/constants/Tokens";
-import { HeaderProps } from "@/constants/types/navigation";
+import { HeaderProps } from "@/types/navigation";
 import { SvgProps } from "react-native-svg";
 
 export type TabConfig = {
@@ -52,7 +52,7 @@ export const TAB_CONFIG: TabConfig[] = [
 export const TAB_BAR_STYLES = {
   // Colors
   activeTintColor: Colors.primary[700], // indigo — swap to your brand color
-  inactiveTintColor: Colors.grayNeutral[400], // gray-400
+  inactiveTintColor: Colors.gray[400], // gray-400
   backgroundColor: "#FFFFFF",
 
   // Bar container
@@ -62,7 +62,6 @@ export const TAB_BAR_STYLES = {
     borderTopColor: "#F3F4F6",
     height: 80,
     paddingBottom: 12,
-    paddingTop: 8,
   },
 
   // Label

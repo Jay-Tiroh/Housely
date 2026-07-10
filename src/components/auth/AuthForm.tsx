@@ -92,7 +92,7 @@ const AuthForm = ({ page }: AuthFormProps) => {
                     borderColor:
                       focusedField === fieldName
                         ? Colors.primary[700]
-                        : Colors.grayNeutral[300],
+                        : Colors.gray[300],
                   },
                 ]}
               >
@@ -109,7 +109,7 @@ const AuthForm = ({ page }: AuthFormProps) => {
                     fieldName as keyof SignUpFormData | keyof SignInFormData
                   }
                   placeholder={field.label}
-                  placeholderTextColor={Colors.grayNeutral[400]}
+                  placeholderTextColor={Colors.gray[400]}
                   keyboardType={field.keyboardType as any}
                   autoCapitalize="none"
                   autoComplete={
@@ -141,7 +141,7 @@ const AuthForm = ({ page }: AuthFormProps) => {
                     <FontAwesome5
                       name={passwordVisible ? "eye-slash" : "eye"}
                       size={16}
-                      color={Colors.grayNeutral[400]}
+                      color={Colors.gray[400]}
                     />
                   </TouchableOpacity>
                 )}
@@ -169,7 +169,7 @@ const AuthForm = ({ page }: AuthFormProps) => {
               {
                 borderColor: rememberMe
                   ? Colors.primary[700]
-                  : Colors.grayNeutral[400],
+                  : Colors.gray[400],
                 backgroundColor: rememberMe
                   ? Colors.primary[700]
                   : Colors.gray[25],
@@ -216,7 +216,7 @@ const styles = StyleSheet.create({
 
   labelText: {
     ...TextStyles.p3SemiBold,
-    color: Colors.grayNeutral[800],
+    color: Colors.gray[800],
     marginBottom: 2,
   },
 
@@ -260,6 +260,6 @@ const styles = StyleSheet.create({
 
   regularText: {
     ...TextStyles.p3Regular,
-    color: Colors.grayNeutral[800],
+    color: Colors.gray[800],
   },
 });

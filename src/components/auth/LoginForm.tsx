@@ -53,7 +53,7 @@ const LoginForm = () => {
                 borderColor:
                   focusedField === "email"
                     ? Colors.primary[700]
-                    : Colors.grayNeutral[300],
+                    : Colors.gray[300],
               },
             ]}
           >
@@ -61,7 +61,7 @@ const LoginForm = () => {
               control={control}
               name="email"
               placeholder="Email"
-              placeholderTextColor={Colors.grayNeutral[400]}
+              placeholderTextColor={Colors.gray[400]}
               keyboardType="email-address"
               autoCapitalize="none"
               autoComplete="email"
@@ -92,7 +92,7 @@ const LoginForm = () => {
                 borderColor:
                   focusedField === "password"
                     ? Colors.primary[700]
-                    : Colors.grayNeutral[300],
+                    : Colors.gray[300],
               },
             ]}
           >
@@ -100,7 +100,7 @@ const LoginForm = () => {
               control={control}
               name="password"
               placeholder="Password"
-              placeholderTextColor={Colors.grayNeutral[400]}
+              placeholderTextColor={Colors.gray[400]}
               secureTextEntry={!passwordVisible}
               style={{ flex: 1 }}
               onFocus={() => setFocusedField("password")}
@@ -113,7 +113,7 @@ const LoginForm = () => {
               <FontAwesome5
                 name={passwordVisible ? "eye-slash" : "eye"}
                 size={16}
-                color={Colors.grayNeutral[400]}
+                color={Colors.gray[400]}
               />
             </TouchableOpacity>
           </View>
@@ -133,7 +133,7 @@ const LoginForm = () => {
               {
                 borderColor: rememberMe
                   ? Colors.primary[700]
-                  : Colors.grayNeutral[400],
+                  : Colors.gray[400],
                 backgroundColor: rememberMe
                   ? Colors.primary[700]
                   : Colors.gray[25],

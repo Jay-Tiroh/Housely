@@ -1,4 +1,7 @@
+import { Colors } from "@/constants/Tokens";
 import { client } from "@/lib/appwrite";
+import { queryClient } from "@/lib/queryClient";
+import { asyncStoragePersister } from "@/lib/queryPersister";
 import {
   Inter_400Regular,
   Inter_500Medium,
@@ -6,12 +9,11 @@ import {
   Inter_700Bold,
   useFonts,
 } from "@expo-google-fonts/inter";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { PersistQueryClientProvider } from "@tanstack/react-query-persist-client";
 import { Stack } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
 import { useEffect } from "react";
 
-const queryClient = new QueryClient();
 SplashScreen.preventAutoHideAsync();
 
 function RootLayoutNav() {
@@ -34,7 +36,13 @@ function RootLayoutNav() {
 
   if (!loaded && !error) return null;
   return (
-    <Stack>
+    <Stack
+      screenOptions={{
+        contentStyle: {
+          backgroundColor: Colors.gray[25],
+        },
+      }}
+    >
       <Stack.Screen name="(location)" options={{ headerShown: false }} />
       <Stack.Screen name="index" options={{ headerShown: false }} />
       <Stack.Screen name="(auth)" options={{ headerShown: false }} />
@@ -45,8 +53,11 @@ function RootLayoutNav() {
 
 export default function RootLayout() {
   return (
-    <QueryClientProvider client={queryClient}>
+    <PersistQueryClientProvider
+      client={queryClient}
+      persistOptions={{ persister: asyncStoragePersister }}
+    >
       <RootLayoutNav />
-    </QueryClientProvider>
+    </PersistQueryClientProvider>
   );
 }

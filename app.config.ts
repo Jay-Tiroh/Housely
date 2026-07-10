@@ -9,6 +9,7 @@ const config: ExpoConfig = {
   scheme: "housely",
   userInterfaceStyle: "automatic",
   newArchEnabled: true,
+  backgroundColor: "#FCFCFD",
   ios: {
     supportsTablet: true,
   },

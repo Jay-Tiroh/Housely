@@ -1,6 +1,6 @@
-import ThemedHeader from "@/components/navigation/ThemedHeader";
 import { TAB_BAR_STYLES, TAB_CONFIG } from "@/constants/configs/tabs.config";
 import { Tabs } from "expo-router";
+import { View } from "react-native";
 
 export default function TabLayout() {
   const {
@@ -27,12 +27,18 @@ export default function TabLayout() {
           key={name}
           name={name}
           options={{
+            headerShown: false,
             title,
             tabBarIcon: ({ focused, color }) => (
-              <Icon height={iconSize} width={iconSize} color={color} />
-            ),
-            header: () => (
-              <ThemedHeader title={header?.title} variant={header?.variant} />
+              <View
+                style={{
+                  paddingTop: 8,
+                  borderTopWidth: focused ? 2.5 : 0,
+                  borderTopColor: focused ? activeTintColor : "transparent",
+                }}
+              >
+                <Icon height={iconSize} width={iconSize} color={color} />
+              </View>
             ),
           }}
         />

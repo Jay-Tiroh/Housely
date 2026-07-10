@@ -1,3 +1,4 @@
+import { Profiles } from "@/types/appwrite";
 import { create } from "zustand";
 
 export type UserProfile = {
@@ -11,8 +12,8 @@ export type UserProfile = {
 };
 
 type UserStore = {
-  user: UserProfile | null;
-  setUser: (user: UserProfile | null) => void;
+  user: Profiles | null;
+  setUser: (user: Profiles | null) => void;
 };
 
 export const useUserStore = create<UserStore>((set) => ({

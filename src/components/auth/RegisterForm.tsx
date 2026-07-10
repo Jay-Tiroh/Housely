@@ -61,7 +61,7 @@ const RegisterForm = () => {
                 borderColor:
                   focusedField === "username"
                     ? Colors.primary[700]
-                    : Colors.grayNeutral[300],
+                    : Colors.gray[300],
               },
             ]}
           >
@@ -69,7 +69,7 @@ const RegisterForm = () => {
               control={control}
               name="username"
               placeholder="Username"
-              placeholderTextColor={Colors.grayNeutral[400]}
+              placeholderTextColor={Colors.gray[400]}
               keyboardType="default"
               autoCapitalize="none"
               autoComplete="username"
@@ -100,7 +100,7 @@ const RegisterForm = () => {
                 borderColor:
                   focusedField === "email"
                     ? Colors.primary[700]
-                    : Colors.grayNeutral[300],
+                    : Colors.gray[300],
               },
             ]}
           >
@@ -108,7 +108,7 @@ const RegisterForm = () => {
               control={control}
               name="email"
               placeholder="Email"
-              placeholderTextColor={Colors.grayNeutral[400]}
+              placeholderTextColor={Colors.gray[400]}
               keyboardType="email-address"
               autoCapitalize="none"
               autoComplete="email"
@@ -139,7 +139,7 @@ const RegisterForm = () => {
                 borderColor:
                   focusedField === "password"
                     ? Colors.primary[700]
-                    : Colors.grayNeutral[300],
+                    : Colors.gray[300],
               },
             ]}
           >
@@ -150,7 +150,7 @@ const RegisterForm = () => {
               control={control}
               name="password"
               placeholder="Password"
-              placeholderTextColor={Colors.grayNeutral[400]}
+              placeholderTextColor={Colors.gray[400]}
               autoCapitalize="none"
               autoComplete="off"
               secureTextEntry={!passwordVisible}
@@ -162,7 +162,7 @@ const RegisterForm = () => {
               <FontAwesome5
                 name={passwordVisible ? "eye-slash" : "eye"}
                 size={16}
-                color={Colors.grayNeutral[400]}
+                color={Colors.gray[400]}
               />
             </TouchableOpacity>
           </View>
@@ -183,7 +183,7 @@ const RegisterForm = () => {
               {
                 borderColor: rememberMe
                   ? Colors.primary[700]
-                  : Colors.grayNeutral[400],
+                  : Colors.gray[400],
                 backgroundColor: rememberMe
                   ? Colors.primary[700]
                   : Colors.gray[25],

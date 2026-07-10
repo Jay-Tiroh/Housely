@@ -1,10 +1,16 @@
 import Heart from "@/assets/icons/heart.svg";
+import Skeleton from "@/components/general/Skeleton";
+import CategoryHeader from "@/components/tabs/home/CategoryHeader";
 import { Colors, TextStyles } from "@/constants/Tokens";
+import { formatAmount } from "@/helpers/utility";
+import { Listings } from "@/types/appwrite";
 import Feather from "@expo/vector-icons/Feather";
 import { LinearGradient } from "expo-linear-gradient";
+import { useRouter } from "expo-router";
 import React from "react";
 import {
   ImageBackground,
+  ImageSourcePropType,
   ScrollView,
   StyleSheet,
   Text,
@@ -15,7 +21,7 @@ type CardProps = {
   title: string;
   location: string;
   price: number;
-  imageSrc: ReturnType<typeof require>;
+  imageSrc: ImageSourcePropType;
 };
 const Card = ({ title, location, price, imageSrc }: CardProps) => {
   return (
@@ -34,7 +40,7 @@ const Card = ({ title, location, price, imageSrc }: CardProps) => {
           borderRadius: 8,
           paddingHorizontal: 8,
           paddingVertical: 6,
-          width: 80,
+          minWidth: 80,
           alignSelf: "flex-end",
         }}
       >
@@ -46,13 +52,13 @@ const Card = ({ title, location, price, imageSrc }: CardProps) => {
             },
           ]}
         >
-          $310
+          ${formatAmount(price)}
         </Text>
         <Text
           style={[
             TextStyles.label5Regular,
             {
-              color: Colors.grayNeutral[400],
+              color: Colors.gray[400],
             },
           ]}
         >
@@ -72,6 +78,7 @@ const Card = ({ title, location, price, imageSrc }: CardProps) => {
         <View
           style={{
             gap: 2,
+            width: 150,
           }}
         >
           <Text
@@ -81,8 +88,10 @@ const Card = ({ title, location, price, imageSrc }: CardProps) => {
                 color: Colors.white,
               },
             ]}
+            numberOfLines={1}
+            ellipsizeMode="tail"
           >
-            Ayana Homestay
+            {title}
           </Text>
           <View
             style={{
@@ -91,19 +100,23 @@ const Card = ({ title, location, price, imageSrc }: CardProps) => {
               gap: 4,
             }}
           >
-            <Feather name="map-pin" size={16} color={Colors.grayNeutral[300]} />
+            <Feather name="map-pin" size={16} color={Colors.gray[300]} />
             <Text
               style={[
                 TextStyles.p4Regular,
                 {
-                  color: Colors.grayNeutral[300],
+                  color: Colors.gray[300],
                 },
               ]}
+              numberOfLines={1}
+              ellipsizeMode="tail"
             >
-              Imogiri, Yogyakarta
+              {location}
             </Text>
           </View>
         </View>
+
+        {/* heart */}
         <View
           style={{
             width: 24,
@@ -118,7 +131,7 @@ const Card = ({ title, location, price, imageSrc }: CardProps) => {
             color={Colors.white}
             fill={Colors.error[500]}
             width={16}
-            style={{ marginLeft: 0.8, marginTop: 1 }}
+            style={{ marginLeft: 0.8, marginTop: 1, flex: 1 }}
           />
         </View>
       </View>
@@ -133,63 +146,75 @@ const Card = ({ title, location, price, imageSrc }: CardProps) => {
   );
 };
 
-const RecommendedSection = () => {
-  const srcMap = [
-    require("@/assets/images/home/rec-img1.png"),
-    require("@/assets/images/home/rec-img2.png"),
-  ] as const;
-  const data = [
-    {
-      title: "Ayana Homestay",
-      location: "Imogiri, Yogyakarta",
-      price: 310,
-      imageSrc: require("@/assets/images/home/rec-img1.png"),
-    },
-    {
-      title: "Bali Komang Guesthouse",
-      location: "Nusa Penida, Bali",
-      price: 310,
-      imageSrc: require("@/assets/images/home/rec-img2.png"),
-    },
-  ];
+const CardSkeleton = () => (
+  <View style={[styles.card, styles.skeletonCard]}>
+    <Skeleton
+      width={80}
+      height={26}
+      borderRadius={8}
+      style={{ alignSelf: "flex-end" }}
+    />
+
+    <View
+      style={{
+        flexDirection: "row",
+        width: "100%",
+        justifyContent: "space-between",
+        alignItems: "center",
+      }}
+    >
+      <View style={{ gap: 6, width: 150 }}>
+        <Skeleton height={16} width="80%" />
+        <Skeleton height={12} width="60%" />
+      </View>
+      <Skeleton width={24} height={24} borderRadius={20} />
+    </View>
+  </View>
+);
+
+const RecommendedSection = ({
+  listings,
+}: {
+  listings: Listings[] | undefined;
+}) => {
+  const isLoading = listings === undefined;
+
+  const recommended = listings
+    ?.filter((listing) => listing.rating != null)
+    .sort((a, b) => Number(b.rating) - Number(a.rating))
+    .slice(0, 5);
+
+  const router = useRouter();
+  const handleSeeAllPress = () => {
+    router.navigate("/(tabs)/home/list?section=recommended");
+  };
+
   return (
     <View style={styles.container}>
-      <View style={styles.header}>
-        <Text
-          style={[
-            TextStyles.p2SemiBold,
-            {
-              color: Colors.grayNeutral[800],
-            },
-          ]}
-        >
-          Recommended
-        </Text>
-        <Text
-          style={[
-            TextStyles.label4Medium,
-            {
-              color: Colors.primary[700],
-            },
-          ]}
-        >
-          See all
-        </Text>
-      </View>
+      <CategoryHeader name="Recommended" onSeeAllPress={handleSeeAllPress} />
       <ScrollView
         horizontal
         showsHorizontalScrollIndicator={false}
         contentContainerStyle={{ gap: 16 }}
       >
-        {data.map((src, index) => (
-          <Card
-            key={index}
-            title={src.title}
-            price={src.price}
-            location={src.location}
-            imageSrc={src.imageSrc}
-          />
-        ))}
+        {isLoading
+          ? Array.from({ length: 3 }).map((_, index) => (
+              <CardSkeleton key={index} />
+            ))
+          : recommended?.map((src, index) => {
+              const imageSrc = src?.images?.[0]
+                ? { uri: src.images[0] }
+                : require("@/assets/images/home/nearby1.png");
+              return (
+                <Card
+                  key={index}
+                  title={src.title}
+                  price={src.price}
+                  location={src.location}
+                  imageSrc={imageSrc}
+                />
+              );
+            })}
       </ScrollView>
     </View>
   );
@@ -226,5 +251,8 @@ const styles = StyleSheet.create({
     position: "absolute",
     bottom: 0,
     right: 0,
+  },
+  skeletonCard: {
+    backgroundColor: Colors.gray[200],
   },
 });

@@ -9,7 +9,7 @@ const SearchBar = () => {
       <Feather name="search" size={24} color={Colors.primary[700]} />
       <TextInput
         placeholder="Search Property..."
-        placeholderTextColor={Colors.grayNeutral[400]}
+        placeholderTextColor={Colors.gray[400]}
         style={styles.input}
       />
       <Filter />
@@ -25,7 +25,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 20,
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: Colors.grayNeutral[300],
+    borderColor: Colors.gray[300],
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
@@ -33,6 +33,6 @@ const styles = StyleSheet.create({
   input: {
     ...TextStyles.p3Regular,
     width: "80%",
-    color: Colors.grayNeutral[600],
+    color: Colors.gray[600],
   },
 });

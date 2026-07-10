@@ -1,9 +1,3 @@
-// ============================================================
-//  DESIGN TOKENS — Colors & Typography
-//  Source: Color.png + Typography.png
-//  Font: Inter (install via expo-font or @expo-google-fonts/inter)
-// ============================================================
-
 // ------------------------------------------------------------
 // COLORS
 // ------------------------------------------------------------
@@ -14,19 +8,19 @@ export const Colors = {
   white: "#FFFFFF",
   dark: "#0B1327",
 
-  // Gray
+  // Gray (confirmed in use — was "grayNeutral")
   gray: {
-    25: "#FCFCFC",
+    25: "#FCFCFD",
     50: "#F9FAFB",
-    100: "#F2F4F7",
-    200: "#EAECF0",
-    300: "#D0D5DD",
-    400: "#98A2B3",
-    500: "#667085",
-    600: "#475467",
-    700: "#344054",
-    800: "#1D2939",
-    900: "#101828",
+    100: "#F3F4F6",
+    200: "#E5E7EB",
+    300: "#D2D6DB",
+    400: "#9DA4AE",
+    500: "#6C737F",
+    600: "#4D5761",
+    700: "#384250",
+    800: "#1F2A37",
+    900: "#111927",
   },
 
   // Primary (Purple)
@@ -88,95 +82,106 @@ export const Colors = {
     800: "#93370D",
     900: "#7A2E0E",
   },
+} as const;
 
-  // Secondary — Gray Neutral
-  grayNeutral: {
-    25: "#FCFCFD",
-    50: "#F9FAFB",
-    100: "#F3F4F6",
-    200: "#E5E7EB",
-    300: "#D2D6DB",
-    400: "#9DA4AE",
-    500: "#6C737F",
-    600: "#4D5761",
-    700: "#384250",
-    800: "#1F2A37",
-    900: "#111927",
+// ------------------------------------------------------------
+// SPACING
+// Untitled UI's standard 4px-based scale.
+// Usage: padding: Spacing[16], gap: Spacing[8]
+// ------------------------------------------------------------
+
+export const Spacing = {
+  0: 0,
+  2: 2,
+  4: 4,
+  6: 6,
+  8: 8,
+  10: 10,
+  12: 12,
+  14: 14,
+  16: 16,
+  20: 20,
+  24: 24,
+  28: 28,
+  32: 32,
+  36: 36,
+  40: 40,
+  44: 44,
+  48: 48,
+  56: 56,
+  64: 64,
+  80: 80,
+  96: 96,
+  112: 112,
+  128: 128,
+  144: 144,
+  160: 160,
+  192: 192,
+  224: 224,
+  256: 256,
+  320: 320,
+  384: 384,
+} as const;
+
+// ------------------------------------------------------------
+// RADIUS
+// ------------------------------------------------------------
+
+export const Radius = {
+  none: 0,
+  xxs: 2,
+  xs: 4,
+  sm: 6,
+  md: 8,
+  lg: 10,
+  xl: 12,
+  "2xl": 16,
+  "3xl": 20,
+  "4xl": 24,
+  full: 9999,
+} as const;
+
+// ------------------------------------------------------------
+// SHADOW / ELEVATION
+// React Native uses shadow* (iOS) + elevation (Android).
+// These are approximations of Untitled UI's shadow scale.
+// ------------------------------------------------------------
+
+export const Shadow = {
+  xs: {
+    shadowColor: "#101828",
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.05,
+    shadowRadius: 2,
+    elevation: 1,
   },
-
-  // Secondary — Gray Blue
-  grayBlue: {
-    25: "#FCFCFD",
-    50: "#F8F9FC",
-    100: "#EAECF5",
-    200: "#D5D9EB",
-    300: "#B3B8DB",
-    400: "#717BBC",
-    500: "#4E5BA6",
-    600: "#3E4784",
-    700: "#363F72",
-    800: "#293056",
-    900: "#101323",
+  sm: {
+    shadowColor: "#101828",
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.1,
+    shadowRadius: 3,
+    elevation: 2,
   },
-
-  // Secondary — Gray Cool
-  grayCool: {
-    25: "#FCFCFD",
-    50: "#F9F9FB",
-    100: "#EFF1F5",
-    200: "#DCDFEA",
-    300: "#B9C0D4",
-    400: "#7D89B0",
-    500: "#5D6B98",
-    600: "#4A5578",
-    700: "#404968",
-    800: "#30374F",
-    900: "#111322",
+  md: {
+    shadowColor: "#101828",
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.1,
+    shadowRadius: 6,
+    elevation: 4,
   },
-
-  // Secondary — Gray Modern
-  grayModern: {
-    25: "#FCFCFD",
-    50: "#F8FAFC",
-    100: "#EEF2F6",
-    200: "#E3E8EF",
-    300: "#CDD5DF",
-    400: "#9AA4B2",
-    500: "#697586",
-    600: "#4B5565",
-    700: "#364152",
-    800: "#202939",
-    900: "#121926",
+  lg: {
+    shadowColor: "#101828",
+    shadowOffset: { width: 0, height: 8 },
+    shadowOpacity: 0.1,
+    shadowRadius: 8,
+    elevation: 8,
   },
-
-  // Secondary — Gray True
-  grayTrue: {
-    25: "#FCFCFD",
-    50: "#FAFAFA",
-    100: "#F5F5F5",
-    200: "#E5E5E5",
-    300: "#D6D6D6",
-    400: "#A3A3A3",
-    500: "#737373",
-    600: "#525252",
-    700: "#424242",
-    800: "#292929",
-    900: "#141414",
-  },
-
-  // Secondary — Gray Warm
-  grayWarm: {
-    25: "#FCFCFD",
-    50: "#FAFAF9",
-    100: "#F5F5F4",
-    200: "#E7E5E4",
-    300: "#D7D3D0",
-    400: "#A9A29D",
-    500: "#79716B",
-    600: "#57534E",
-    700: "#44403C",
-    800: "#292524",
-    900: "#1C1917",
+  xl: {
+    shadowColor: "#101828",
+    shadowOffset: { width: 0, height: 12 },
+    shadowOpacity: 0.1,
+    shadowRadius: 16,
+    elevation: 12,
   },
 } as const;
 
@@ -259,19 +264,16 @@ function style(
 }
 
 export const TextStyles = {
-  // Display 1
   display1Regular: style("regular", "display1"),
   display1Medium: style("medium", "display1"),
   display1SemiBold: style("semiBold", "display1"),
   display1Bold: style("bold", "display1"),
 
-  // Display 2
   display2Regular: style("regular", "display2"),
   display2Medium: style("medium", "display2"),
   display2SemiBold: style("semiBold", "display2"),
   display2Bold: style("bold", "display2"),
 
-  // Headings
   h1Regular: style("regular", "h1"),
   h1Medium: style("medium", "h1"),
   h1SemiBold: style("semiBold", "h1"),
@@ -297,7 +299,6 @@ export const TextStyles = {
   h5SemiBold: style("semiBold", "h5"),
   h5Bold: style("bold", "h5"),
 
-  // Paragraphs
   p1Regular: style("regular", "p1"),
   p1Medium: style("medium", "p1"),
   p1SemiBold: style("semiBold", "p1"),
@@ -318,7 +319,6 @@ export const TextStyles = {
   p4SemiBold: style("semiBold", "p4"),
   p4Bold: style("bold", "p4"),
 
-  // Labels
   label1Regular: style("regular", "label1"),
   label1Medium: style("medium", "label1"),
   label1SemiBold: style("semiBold", "label1"),
