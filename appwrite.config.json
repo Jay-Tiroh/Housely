@@ -56,15 +56,12 @@
         {
             "$id": "profiles",
             "$permissions": [
-                "create(\"users\")",
-                "read(\"users\")",
-                "create(\"guests\")",
-                "read(\"guests\")"
+                "create(\"users\")"
             ],
             "databaseId": "69e382280012c964fb0a",
             "name": "profiles",
             "enabled": true,
-            "rowSecurity": false,
+            "rowSecurity": true,
             "columns": [
                 {
                     "key": "username",
@@ -126,7 +123,19 @@
                     "encrypt": false
                 }
             ],
-            "indexes": []
+            "indexes": [
+                {
+                    "key": "userId",
+                    "type": "key",
+                    "status": "available",
+                    "columns": [
+                        "userId"
+                    ],
+                    "orders": [
+                        "asc"
+                    ]
+                }
+            ]
         },
         {
             "$id": "listings",
@@ -166,8 +175,8 @@
                     "required": true,
                     "array": false,
                     "default": null,
-                    "min": -9223372036854775808,
-                    "max": 0
+                    "min": 0,
+                    "max": 100000000000000
                 },
                 {
                     "key": "location",
@@ -607,6 +616,51 @@
                         "conversationId"
                     ],
                     "orders": [
+                        "asc"
+                    ]
+                }
+            ]
+        },
+        {
+            "$id": "favorites",
+            "$permissions": [
+                "create(\"users\")"
+            ],
+            "databaseId": "69e382280012c964fb0a",
+            "name": "favorites",
+            "enabled": true,
+            "rowSecurity": true,
+            "columns": [
+                {
+                    "key": "userId",
+                    "type": "varchar",
+                    "required": true,
+                    "array": false,
+                    "size": 36,
+                    "default": null,
+                    "encrypt": false
+                },
+                {
+                    "key": "listingId",
+                    "type": "varchar",
+                    "required": true,
+                    "array": false,
+                    "size": 36,
+                    "default": null,
+                    "encrypt": false
+                }
+            ],
+            "indexes": [
+                {
+                    "key": "id_index",
+                    "type": "key",
+                    "status": "available",
+                    "columns": [
+                        "userId",
+                        "listingId"
+                    ],
+                    "orders": [
+                        "asc",
                         "asc"
                     ]
                 }

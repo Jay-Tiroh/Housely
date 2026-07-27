@@ -63,7 +63,9 @@ const Index = () => {
         animated: true,
       });
     } else {
-      navigation.push(`/(auth)?page=${encodeURIComponent("login")}`);
+      console.log("pressed");
+      // navigation.push(`/(auth)?page=login`);
+      navigation.push(`/(tabs)/home`);
     }
   };
 

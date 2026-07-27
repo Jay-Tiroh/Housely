@@ -1,4 +1,3 @@
-import { Profiles } from "@/types/appwrite";
 import { create } from "zustand";
 
 export type UserProfile = {
@@ -12,11 +11,15 @@ export type UserProfile = {
 };
 
 type UserStore = {
-  user: Profiles | null;
-  setUser: (user: Profiles | null) => void;
+  user: UserProfile | null;
+  isCheckingAuth: boolean;
+  setUser: (user: UserProfile | null) => void;
+  setIsCheckingAuth: (value: boolean) => void;
 };
 
 export const useUserStore = create<UserStore>((set) => ({
   user: null,
+  isCheckingAuth: true,
   setUser: (user) => set({ user }),
+  setIsCheckingAuth: (value) => set({ isCheckingAuth: value }),
 }));

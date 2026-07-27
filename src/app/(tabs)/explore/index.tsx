@@ -1,10 +1,11 @@
+// import SeedButton from "@/components/general/SeedBtn";
 import React from "react";
 import { StyleSheet, Text, View } from "react-native";
 
 const Explore = () => {
   return (
     <View style={styles.container}>
-      <Text>Explore</Text>
+      {/*<SeedButton currentUserId="6a34009100232dcd63ea"/>*/}
     </View>
   );
 };

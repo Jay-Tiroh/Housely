@@ -1,4 +1,5 @@
 import ApartmentItem from "@/components/general/ApartmentItem";
+import EmptyState from "@/components/general/EmptyState";
 import Spacer from "@/components/general/Spacer";
 import { ApartmentSkeleton } from "@/components/tabs/home/ApartmentSkeleton";
 import { Themes } from "@/constants/Themes";
@@ -25,7 +26,7 @@ const FavoriteScreen = () => {
         keyExtractor={(item) => item}
         renderItem={() => (
           <View style={Themes.wrapper}>
-            <ApartmentSkeleton width="100%" />
+            <ApartmentSkeleton />
           </View>
         )}
         ItemSeparatorComponent={() => <Spacer height={12} />}
@@ -44,6 +45,8 @@ const FavoriteScreen = () => {
           <ApartmentItem listing={item} showFavorite />
         </View>
       )}
+
+      ListEmptyComponent={() => <EmptyState />}
       ItemSeparatorComponent={() => <Spacer height={12} />}
       refreshing={listings.isRefetching}
       onRefresh={listings.refetch}

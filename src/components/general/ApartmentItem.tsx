@@ -1,6 +1,7 @@
 import Heart from "@/assets/icons/heart.svg";
 import { Colors, TextStyles } from "@/constants/Tokens";
 import { formatAmount } from "@/helpers/utility";
+import FavoriteButton from "@/screens/tabs/favorite/FavoriteButton";
 import { Listings } from "@/types/appwrite";
 import Feather from "@expo/vector-icons/Feather";
 import FontAwesome from "@expo/vector-icons/FontAwesome";
@@ -88,12 +89,8 @@ const ApartmentItem = ({
           </Text>
 
           {showFavorite && (
-            <Heart
-              width={favorited ? 25 : 24}
-              height={favorited ? 25 : 24}
-              fill={favorited ? Colors.error[400] : Colors.white}
-              color={favorited ? Colors.white : Colors.error[400]}
-              onPress={toggleFavorite}
+            <FavoriteButton
+            listingId={listing.$id}
             />
           )}
         </View>

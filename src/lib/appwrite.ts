@@ -39,5 +39,5 @@ export const NOTIFICATIONS_TABLE_ID =
   process.env.EXPO_PUBLIC_APPWRITE_NOTIFICATIONS_TABLE_ID!;
 export const MESSAGES_TABLE_ID =
   process.env.EXPO_PUBLIC_APPWRITE_MESSAGES_TABLE_ID!;
-
+export const FAVORITES_TABLE_ID = process.env.EXPO_PUBLIC_APPWRITE_FAVORITES_TABLE_ID!;
 export { ID, Permission, Query, Role, TablesDB };

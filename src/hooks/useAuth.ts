@@ -10,17 +10,30 @@ import type { UserProfile } from "@/store/userStore";
 import { useUserStore } from "@/store/userStore";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { ID } from "react-native-appwrite";
+import { useCallback } from "react";
 
 export function useAuth() {
-  const { user, setUser } = useUserStore();
+  const { user, setUser, isCheckingAuth, setIsCheckingAuth } = useUserStore();
   const queryClient = useQueryClient();
+
+  const checkAuth = useCallback(async () => {
+    try {
+      const authUser = await account.get();
+      const profile = await fetchProfile(authUser.$id);
+      setUser(profile);
+    } catch {
+      setUser(null);
+    } finally {
+      setIsCheckingAuth(false);
+    }
+  }, [setUser, setIsCheckingAuth]);
 
   const loginMutation = useMutation({
     mutationFn: ({ email, password }: { email: string; password: string }) =>
       loginUser(email, password),
     onSuccess: async (authUser) => {
       const profile = await fetchProfile(authUser.$id);
-      setUser(profile); // puts it in Zustand → available everywhere instantly
+      setUser(profile);
     },
     onError: (error) => console.error("Login failed:", error),
   });
@@ -35,16 +48,13 @@ export function useAuth() {
       password: string;
       username: string;
     }) => {
-      // 1. Create the Appwrite auth user
-      const newUser = await account.create(
-        ID.unique(),
+      const newUser = await account.create({
+        userId: ID.unique(),
         email,
         password,
-        username,
-      );
-      // 2. Create their profile document in the database
+        name: username,
+      });
       await createProfile(newUser.$id, email, username);
-      // 3. Log them in
       await loginUser(email, password);
       return newUser;
     },
@@ -59,7 +69,7 @@ export function useAuth() {
     mutationFn: logoutUser,
     onSuccess: () => {
       setUser(null);
-      queryClient.clear(); // wipe cached data so next user starts fresh
+      queryClient.clear();
     },
   });
 
@@ -70,13 +80,15 @@ export function useAuth() {
       >,
     ) => updateProfile(user!.id, data),
     onSuccess: (updatedProfile) => {
-      setUser(updatedProfile); // update Zustand with latest data
+      setUser(updatedProfile);
     },
     onError: (error) => console.error("Update failed:", error),
   });
 
   return {
     user,
+    isCheckingAuth,
+    checkAuth,
     login: loginMutation.mutate,
     register: registerMutation.mutate,
     logout: logoutMutation.mutate,
@@ -90,11 +102,3 @@ export function useAuth() {
     registerError: registerMutation.error,
   };
 }
-
-// Profile edit screen (where user fills in fullName and dateOfBirth later):
-// const { user, updateProfile, isUpdatingProfile } = useAuth();
-
-// updateProfile({
-//   fullName: "Jethro Uchechi",
-//   dateOfBirth: "2002-05-14",
-// });

@@ -21,14 +21,25 @@ type CardProps = {
   title: string;
   location: string;
   price: number;
-  imageSrc: ImageSourcePropType;
+  imageUrl: string|undefined;
 };
-const Card = ({ title, location, price, imageSrc }: CardProps) => {
+
+const FALLBACK_IMAGE = require("@/assets/images/home/rec-img1.png");
+const Card = ({ title, location, price, imageUrl }: CardProps) => {
+  // Track if the network image failed to load
+    const [hasError, setHasError] = React.useState(false);
+
+    // If we have a URL and no errors yet, try the network image.
+    // Otherwise, default to the local fallback.
+    const imageSrc = (imageUrl && !hasError)
+      ? { uri: imageUrl }
+      : FALLBACK_IMAGE;
   return (
     <ImageBackground
       source={imageSrc}
       style={styles.card}
       imageStyle={styles.image}
+      onError={() => setHasError(true)}
     >
       {/* content */}
       <View
@@ -199,23 +210,21 @@ const RecommendedSection = ({
       >
         {isLoading
           ? Array.from({ length: 3 }).map((_, index) => (
-              <CardSkeleton key={index} />
-            ))
-          : recommended?.map((src, index) => {
-              const imageSrc = src?.images?.[0]
-                ? { uri: src.images[0] }
-                : require("@/assets/images/home/nearby1.png");
-              return (
-                <Card
-                  key={index}
-                  title={src.title}
-                  price={src.price}
-                  location={src.location}
-                  imageSrc={imageSrc}
-                />
-              );
-            })}
-      </ScrollView>
+            <CardSkeleton key={index} />
+          ))
+          : recommended?.map((item, index) => {
+            const imageUrl = item?.images?.[0];
+
+            return (
+              <Card
+                key={index}
+                title={item.title}
+                price={item.price}
+                location={item.location}
+                imageUrl={imageUrl}
+              />
+            );
+          })}</ScrollView>
     </View>
   );
 };

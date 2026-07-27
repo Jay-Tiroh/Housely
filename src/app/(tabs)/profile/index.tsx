@@ -1,10 +1,11 @@
+import EmptyState from "@/components/general/EmptyState";
 import React from "react";
-import { StyleSheet, Text, View } from "react-native";
+import { StyleSheet, View } from "react-native";
 
 const Profile = () => {
   return (
     <View style={styles.container}>
-      <Text>Profile</Text>
+      <EmptyState/>
     </View>
   );
 };

@@ -1,4 +1,4 @@
-import { ExpoConfig } from "expo/config";
+import type { ExpoConfig, ConfigContext } from 'expo/config';
 
 const config: ExpoConfig = {
   name: "Housely",

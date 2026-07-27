@@ -1,4 +1,5 @@
 import ApartmentItem from "@/components/general/ApartmentItem";
+import EmptyState from "@/components/general/EmptyState";
 import Spacer from "@/components/general/Spacer";
 import { ApartmentSkeleton } from "@/components/tabs/home/ApartmentSkeleton";
 import CategoryHeader from "@/components/tabs/home/CategoryHeader";
@@ -90,7 +91,7 @@ const HomeScreen = () => {
         ListHeaderComponent={header}
         renderItem={() => (
           <View style={Themes.wrapper}>
-            <ApartmentSkeleton width="100%" />
+            <ApartmentSkeleton />
           </View>
         )}
         ItemSeparatorComponent={() => <Spacer height={12} />}
@@ -105,6 +106,7 @@ const HomeScreen = () => {
       data={listings?.data}
       keyExtractor={(listing) => listing.$id}
       ListHeaderComponent={header}
+      ListEmptyComponent={()=>(<EmptyState/>)}
       renderItem={({ item }) => (
         <View style={Themes.wrapper}>
           <ApartmentItem listing={item} showFavorite />

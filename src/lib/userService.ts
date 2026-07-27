@@ -1,8 +1,10 @@
-import type { UserProfile } from "@/store/userStore";
-import { ID, Query } from "react-native-appwrite";
-import { account, db, DB_ID, PROFILES_TABLE_ID } from "./appwrite";
 
-function toUserProfile(doc: any): UserProfile {
+import type { UserProfile } from "@/store/userStore";
+import { ID, Permission, Query, Role } from "react-native-appwrite";
+import { account, db, DB_ID, PROFILES_TABLE_ID } from "./appwrite";
+import { Profiles } from "@/types/appwrite";
+
+function toUserProfile(doc: Profiles): UserProfile {
   return {
     id: doc.userId,
     email: doc.email,
@@ -15,7 +17,7 @@ function toUserProfile(doc: any): UserProfile {
 }
 
 export async function fetchProfile(userId: string): Promise<UserProfile> {
-  const result = await db.listRows({
+  const result = await db.listRows<Profiles>({
     databaseId: DB_ID,
     tableId: PROFILES_TABLE_ID,
     queries: [Query.equal("userId", userId)],
@@ -29,32 +31,35 @@ export async function createProfile(
   email: string,
   username: string,
 ): Promise<void> {
-  await db.createRow({
+  await db.createRow<Profiles>({
     databaseId: DB_ID,
     tableId: PROFILES_TABLE_ID,
     rowId: ID.unique(),
     data: { userId, email, username },
+    permissions: [
+      Permission.read(Role.user(userId)),
+      Permission.update(Role.user(userId)),
+    ],
   });
 }
 
 export async function updateProfile(
   userId: string,
   data: Partial<
-    Pick<UserProfile, "username" | "avatar" | "fullName" | "dateOfBirth">
+    Pick<UserProfile, "username" | "avatar" | "fullName" | "dateOfBirth" | "location">
   >,
 ): Promise<UserProfile> {
-  const result = await db.listRows({
+  const result = await db.listRows<Profiles>({
     databaseId: DB_ID,
     tableId: PROFILES_TABLE_ID,
     queries: [Query.equal("userId", userId)],
   });
   if (result.rows.length === 0) throw new Error("Profile not found");
-
   const rowId = result.rows[0].$id;
-  const updated = await db.updateRow({
+  const updated = await db.updateRow<Profiles>({
     databaseId: DB_ID,
     tableId: PROFILES_TABLE_ID,
-    rowId: rowId,
+    rowId,
     data,
   });
   return toUserProfile(updated);

@@ -1,7 +1,9 @@
 import { Colors } from "@/constants/Tokens";
+import { useAuth } from "@/hooks/useAuth";
 import { client } from "@/lib/appwrite";
 import { queryClient } from "@/lib/queryClient";
 import { asyncStoragePersister } from "@/lib/queryPersister";
+import { useOnboardingStore } from "@/store/onboardingStore";
 import {
   Inter_400Regular,
   Inter_500Medium,
@@ -24,17 +26,35 @@ function RootLayoutNav() {
     Inter_700Bold,
   });
 
+  const { user, isCheckingAuth, checkAuth } = useAuth();
+
+  const hasOnboarded = useOnboardingStore((s) => s.hasOnboarded);
+  const isCheckingOnboarding = useOnboardingStore(
+    (s) => s.isCheckingOnboarding,
+  );
+  const checkOnboarding = useOnboardingStore((s) => s.checkOnboarding);
+
   useEffect(() => {
-    if (loaded || error) {
+    void checkAuth();
+    void checkOnboarding();
+    // run once on boot
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const isBooting = isCheckingAuth || isCheckingOnboarding;
+
+  useEffect(() => {
+    if ((loaded || error) && !isBooting) {
       SplashScreen.hideAsync();
     }
-  }, [loaded, error]);
+  }, [loaded, error, isBooting]);
 
   useEffect(() => {
     void client.ping();
   }, []);
 
-  if (!loaded && !error) return null;
+  if ((!loaded && !error) || isBooting) return null;
+
   return (
     <Stack
       screenOptions={{
@@ -43,10 +63,19 @@ function RootLayoutNav() {
         },
       }}
     >
-      <Stack.Screen name="(location)" options={{ headerShown: false }} />
-      <Stack.Screen name="index" options={{ headerShown: false }} />
-      <Stack.Screen name="(auth)" options={{ headerShown: false }} />
-      <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+      <Stack.Protected guard={!hasOnboarded}>
+        <Stack.Screen name="index" options={{ headerShown: false }} />
+      </Stack.Protected>
+
+      <Stack.Protected guard={hasOnboarded && !user}>
+        <Stack.Screen name="(auth)" options={{ headerShown: false }} />
+      </Stack.Protected>
+
+      {/*<Stack.Protected guard={hasOnboarded && !!user}>*/}
+      <Stack.Protected guard={true}>
+        <Stack.Screen name="(location)" options={{ headerShown: false }} />
+        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+      </Stack.Protected>
     </Stack>
   );
 }

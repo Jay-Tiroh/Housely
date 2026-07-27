@@ -48,7 +48,7 @@ const ListScreen = () => {
         keyExtractor={(item) => item}
         renderItem={() => (
           <View style={Themes.wrapper}>
-            <ApartmentSkeleton width="100%" />
+            <ApartmentSkeleton />
           </View>
         )}
         ItemSeparatorComponent={() => <Spacer height={12} />}
